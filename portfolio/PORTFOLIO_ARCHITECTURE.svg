@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Industrial HSE Vision Monitor — System Architecture</title>
+  <desc id="description">A local-first browser camera sends bounded JPEG frames over WebSocket to a CPU-based FastAPI detection and safety assessment pipeline. SQLite stores configuration and incident lifecycle records. Results return to the browser dashboard.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2879a8"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#148b88"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #183247; }
+      .title { font-size: 29px; font-weight: 700; letter-spacing: .1px; }
+      .subtitle { font-size: 16px; fill: #526a7a; }
+      .note { font-size: 14px; font-weight: 600; fill: #176d72; }
+      .group-title { font-size: 17px; font-weight: 700; letter-spacing: .35px; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #587486; }
+      .box-title { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; fill: #425d70; }
+      .small { font-size: 12px; fill: #506a7b; }
+      .flow-label { font-size: 12px; font-weight: 600; fill: #28627f; }
+      .panel { fill: #ffffff; stroke: #cfdae2; stroke-width: 1.5; }
+      .subbox { fill: #f5f9fb; stroke: #d7e2e8; stroke-width: 1.2; }
+      .tealbox { fill: #edf8f7; stroke: #b9dfdc; stroke-width: 1.2; }
+      .bluebox { fill: #eef5fa; stroke: #c5d9e8; stroke-width: 1.2; }
+      .rulebox { fill: #f2f8fb; stroke: #c8dce8; stroke-width: 1.2; }
+      .persistbox { fill: #f4f7fa; stroke: #ccd7df; stroke-width: 1.2; }
+      .flow { fill: none; stroke: #2879a8; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .return-flow { fill: none; stroke: #148b88; stroke-width: 3; marker-end: url(#arrow-teal); }
+      .internal { fill: none; stroke: #6c9fb6; stroke-width: 2; marker-end: url(#arrow-blue); }
+      .divider { stroke: #dce5ea; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f7f9fb"/>
+  <rect x="0" y="0" width="1600" height="108" fill="#ffffff"/>
+  <line x1="0" y1="107" x2="1600" y2="107" stroke="#dfe7ec"/>
+  <text class="title" x="48" y="48">Industrial HSE Vision Monitor — System Architecture</text>
+  <text class="subtitle" x="50" y="78">Local-first browser-based safety monitoring prototype</text>
+  <rect x="1174" y="30" width="380" height="46" rx="23" fill="#edf8f7" stroke="#c6e5e2"/>
+  <circle cx="1198" cy="53" r="5" fill="#148b88"/>
+  <text class="note" x="1213" y="58">Current inference path: CPU | Cloud services not required</text>
+
+  <!-- Browser / frontend -->
+  <rect class="panel" x="40" y="145" width="275" height="475" rx="15"/>
+  <rect x="40" y="145" width="275" height="7" rx="4" fill="#148b88"/>
+  <text class="eyebrow" x="62" y="180">USER INTERFACE</text>
+  <text class="group-title" x="62" y="207">Browser / Frontend</text>
+  <text class="small" x="62" y="229">React · TypeScript · Vite</text>
+  <line class="divider" x1="62" y1="246" x2="293" y2="246"/>
+  <rect class="tealbox" x="62" y="267" width="231" height="85" rx="10"/>
+  <text class="box-title" x="79" y="292">Camera capture</text>
+  <text class="body" x="79" y="315">Browser permission and</text>
+  <text class="body" x="79" y="334">camera frames</text>
+  <rect class="subbox" x="62" y="371" width="231" height="82" rx="10"/>
+  <text class="box-title" x="79" y="396">Frame preparation</text>
+  <text class="body" x="79" y="419">Capture, resize and JPEG encode</text>
+  <text class="small" x="79" y="439">Bounded, sequenced submission</text>
+  <rect class="bluebox" x="62" y="472" width="231" height="119" rx="10"/>
+  <text class="box-title" x="79" y="498">Monitoring dashboard</text>
+  <text class="body" x="79" y="521">Live view and detection results</text>
+  <text class="body" x="79" y="542">Compliance and incident status</text>
+  <text class="small" x="79" y="567">Overview · Monitoring · Incidents · Configuration</text>
+
+  <!-- Transport -->
+  <rect class="panel" x="360" y="236" width="220" height="297" rx="15"/>
+  <rect x="360" y="236" width="220" height="7" rx="4" fill="#2879a8"/>
+  <text class="eyebrow" x="380" y="271">LOCAL COMMUNICATION</text>
+  <text class="group-title" x="380" y="299">WebSocket</text>
+  <rect class="bluebox" x="380" y="322" width="180" height="78" rx="10"/>
+  <text class="box-title" x="397" y="347">Frame transport</text>
+  <text class="body" x="397" y="371">Bounded JPEG packets</text>
+  <rect class="tealbox" x="380" y="418" width="180" height="88" rx="10"/>
+  <text class="box-title" x="397" y="443">Result events</text>
+  <text class="body" x="397" y="466">Detections · compliance</text>
+  <text class="body" x="397" y="486">Status · incident updates</text>
+
+  <!-- Backend -->
+  <rect class="panel" x="625" y="145" width="360" height="475" rx="15"/>
+  <rect x="625" y="145" width="360" height="7" rx="4" fill="#2879a8"/>
+  <text class="eyebrow" x="648" y="180">LOCAL PROCESSING</text>
+  <text class="group-title" x="648" y="207">FastAPI Backend</text>
+  <rect class="subbox" x="648" y="226" width="314" height="61" rx="9"/>
+  <text class="box-title" x="665" y="251">Frame validation and decoding</text>
+  <text class="small" x="665" y="273">Checks packet, sequence and JPEG dimensions</text>
+  <path class="internal" d="M805 287 L805 304"/>
+  <rect class="subbox" x="648" y="307" width="314" height="55" rx="9"/>
+  <text class="box-title" x="665" y="341">Monitoring service</text>
+  <path class="internal" d="M805 362 L805 379"/>
+  <rect class="bluebox" x="648" y="382" width="314" height="66" rx="9"/>
+  <text class="box-title" x="665" y="407">YOLO-based object detection</text>
+  <text class="body" x="665" y="430">Local CPU inference · object boxes and classes</text>
+  <path class="internal" d="M805 448 L805 464"/>
+  <rect class="subbox" x="648" y="467" width="314" height="54" rx="9"/>
+  <text class="box-title" x="665" y="501">Person tracking</text>
+  <path class="internal" d="M805 521 L805 537"/>
+  <rect class="tealbox" x="648" y="540" width="314" height="57" rx="9"/>
+  <text class="box-title" x="665" y="565">PPE-to-person association</text>
+  <text class="small" x="665" y="585">Connects detections to tracked people</text>
+
+  <!-- Safety engine -->
+  <rect class="panel" x="1025" y="183" width="255" height="402" rx="15"/>
+  <rect x="1025" y="183" width="255" height="7" rx="4" fill="#148b88"/>
+  <text class="eyebrow" x="1047" y="218">POLICY INTERPRETATION</text>
+  <text class="group-title" x="1047" y="246">Safety Engine</text>
+  <text class="small" x="1047" y="269">Separate from object detection</text>
+  <rect class="rulebox" x="1047" y="289" width="211" height="74" rx="9"/>
+  <text class="box-title" x="1064" y="315">Configured requirements</text>
+  <text class="body" x="1064" y="339">PPE / zones read from SQLite</text>
+  <path class="internal" d="M1152 363 L1152 381"/>
+  <rect class="rulebox" x="1047" y="384" width="211" height="74" rx="9"/>
+  <text class="box-title" x="1064" y="410">Safety-rule evaluation</text>
+  <text class="body" x="1064" y="434">Detections to rules</text>
+  <path class="internal" d="M1152 458 L1152 476"/>
+  <rect class="tealbox" x="1047" y="479" width="211" height="81" rx="9"/>
+  <text class="box-title" x="1064" y="505">Assessment and events</text>
+  <text class="body" x="1064" y="529">Compliant · non-compliant</text>
+  <text class="body" x="1064" y="548">Indeterminate · incident generation</text>
+
+  <!-- Persistence -->
+  <rect class="panel" x="1320" y="236" width="240" height="297" rx="15"/>
+  <rect x="1320" y="236" width="240" height="7" rx="4" fill="#68869a"/>
+  <text class="eyebrow" x="1341" y="271">LOCAL PERSISTENCE</text>
+  <text class="group-title" x="1341" y="299">SQLite</text>
+  <rect class="persistbox" x="1341" y="322" width="198" height="82" rx="9"/>
+  <text class="box-title" x="1358" y="348">Configuration</text>
+  <text class="body" x="1358" y="373">PPE requirements and zones</text>
+  <rect class="persistbox" x="1341" y="420" width="198" height="91" rx="9"/>
+  <text class="box-title" x="1358" y="446">Incident lifecycle</text>
+  <text class="body" x="1358" y="470">Acknowledged · resolved</text>
+  <text class="small" x="1358" y="491">Written from Safety Engine</text>
+
+  <!-- Main frame flow -->
+  <path class="flow" d="M315 343 L350 343 L350 361 L377 361"/>
+  <text class="flow-label" x="317" y="329">JPEG frame</text>
+  <path class="flow" d="M580 361 L612 361 L612 256 L645 256"/>
+  <text class="flow-label" x="585" y="343">frame packet</text>
+  <path class="flow" d="M962 568 L1007 568 L1007 421 L1044 421"/>
+  <path class="flow" d="M1341 365 L1304 365 L1304 350 L1258 350"/>
+  <path class="flow" d="M1258 520 L1304 520 L1304 465 L1341 465"/>
+
+  <!-- Result return path -->
+  <path class="return-flow" d="M1440 533 L1440 691 L185 691 L185 607"/>
+  <rect x="433" y="669" width="760" height="45" rx="22" fill="#edf8f7" stroke="#b9dfdc"/>
+  <text class="box-title" x="461" y="697" fill="#176d72">Return to dashboard:</text>
+  <text class="body" x="614" y="697">detections · compliance assessments · monitoring status · incident updates</text>
+
+  <!-- Architecture boundaries -->
+  <rect x="40" y="752" width="1520" height="89" rx="12" fill="#ffffff" stroke="#d7e1e7"/>
+  <circle cx="67" cy="781" r="5" fill="#2879a8"/>
+  <text class="body" x="82" y="786">Detection reports objects and locations; safety rules interpret them against configured requirements.</text>
+  <circle cx="67" cy="812" r="5" fill="#148b88"/>
+  <text class="body" x="82" y="817">SQLite stores local configuration and incident lifecycle records. Incoming camera frames are not stored there.</text>
+  <text class="small" x="40" y="872">Browser camera capture · local inference and assessment · local persistence</text>
+</svg>
