@@ -1,0 +1,103 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model checkpoints and exported inference artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+models/**
+!models/README.md
+
+# Datasets and private media
+datasets/**
+!datasets/README.md
+data/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+*.mov
+!docs/**
+
+# Local databases, logs, and generated outputs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+outputs/
+runs/
+results/
+artifacts/
+captures/
+recordings/
+evidence/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Frontend/build tooling
+node_modules/
+dist/
+build/
+.vite/
+.next/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local audit and publication-review material
+/audit/
+/benchmark/
+/docs/PHASE_8*
+/docs/FINAL_PUBLICATION_READINESS_REVIEW.md
+/docs/SAFE_GITHUB_INTEGRATION_PLAN.md
+/docs/RELEASE_FREEZE_AUDIT.md
+/docs/M8_FINAL_COMPLETION_REPORT.md
+/docs/RUNTIME_PERFORMANCE_OPTIMISATION_REPORT.md
+/docs/LIVE_PPE_COMPLIANCE_INCIDENT_FIX_REPORT.md
+/docs/PUBLIC_RELEASE_READINESS_REPORT.md
+/docs/testing/
+/docs/training/
+/END_TO_END_PERFORMANCE_REPORT.md
+/ONNX_CPU_BENCHMARK_REPORT.md
+/PYTORCH_CPU_OPTIMIZATION_REPORT.md
+/CODEX_GUIDE.md
+/DATASET_PLAN.md
+/INDUSTRIAL_HSE_VISION_MASTER_PLAN.md
+/PROJECT_SPECIFICATION.md
+/CHANGELOG.md
+
+# Camera diagnostics can save frames; keep diagnostic tools and their tests local
+/scripts/camera_detection_trace.py
+/scripts/camera_model_diagnostic.py
+/backend/tests/test_camera_detection_trace.py
+
+# Archives and local visual references
+*.zip
+/visual redirections/
+
+# TypeScript build metadata and nested Python environments
+*.tsbuildinfo
+**/.venv/
+**/venv/

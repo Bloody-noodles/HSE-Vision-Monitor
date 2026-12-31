@@ -1,0 +1,13 @@
+# Runtime packages recorded for the existing Python 3.10.8 application.
+# CPU-only torch and torchvision wheels are installed separately in Dockerfile.
+fastapi==0.135.1
+uvicorn==0.42.0
+ultralytics==8.4.25
+numpy==1.26.4
+# Ultralytics declares opencv-python; use the same distribution to avoid
+# overlapping opencv-python and opencv-python-headless wheel files.
+opencv-python==4.10.0.84
+pydantic==2.12.5
+# Required by Ultralytics ByteTrack; keep it in the image so startup never
+# attempts an automatic runtime install.
+lap==0.5.14

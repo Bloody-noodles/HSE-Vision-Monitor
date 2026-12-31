@@ -1,0 +1,57 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      HSE_ENABLE_INFERENCE: "1"
+      HSE_MODEL_PATH: /app/best_v2.pt
+      HSE_DATABASE_PATH: /app/data/hse_incidents.sqlite3
+      HSE_OVERSIZED_PERSON_DIAGNOSTIC_DIR: /app/data/model_diagnostics/oversized_person
+      HSE_INFERENCE_IMAGE_SIZE: "416"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HSE_PROFILE_FRAMES: ${HSE_PROFILE_FRAMES:-0}
+    volumes:
+      - ./best_v2.pt:/app/best_v2.pt:ro
+      - hse-data:/app/data
+      - ./data/model_diagnostics:/app/data/model_diagnostics
+    ports:
+      - "127.0.0.1:8000:8000"
+    cpus: 2.0
+    mem_limit: 3g
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=4)); assert d.get('status')=='ok' and d.get('vision')=='configured', d"
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 90s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://127.0.0.1:8000
+    ports:
+      - "127.0.0.1:5173:80"
+    cpus: 0.5
+    mem_limit: 256m
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  hse-data:
